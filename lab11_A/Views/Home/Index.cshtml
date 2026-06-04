@@ -1,0 +1,88 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<style>
+    .hero-title {
+        color: #00e676;
+        font-weight: bold;
+    }
+
+    .hero-subtitle {
+        color: #a0a0a0;
+    }
+
+    .card-module {
+        background-color: #0f3460;
+        border: 1px solid #00e676;
+        border-radius: 12px;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+        .card-module:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 230, 118, 0.3);
+        }
+
+        .card-module .card-title {
+            color: #00e676;
+            font-weight: bold;
+        }
+
+        .card-module .card-text {
+            color: #c0c0c0;
+        }
+
+    .btn-go {
+        background-color: #00e676;
+        color: #1a1a2e;
+        font-weight: bold;
+        border: none;
+    }
+
+        .btn-go:hover {
+            background-color: #00c853;
+            color: #1a1a2e;
+        }
+
+    .divider {
+        border-color: #00e676;
+        opacity: 0.3;
+    }
+</style>
+
+<div class="text-center mt-4 mb-5">
+    <h1 class="display-4 hero-title">⚡ lab11_A Dashboard</h1>
+    <p class="hero-subtitle">ASP.NET Core MVC — Entity Framework Core — SQL Server</p>
+    <hr class="divider" />
+</div>
+
+<div class="row justify-content-center g-4">
+    <div class="col-md-4">
+        <div class="card card-module p-4 text-center">
+            <div class="card-body">
+                <h2 class="card-title">👤 Customers</h2>
+                <p class="card-text">Gestiona los clientes del sistema. Puedes crear, editar, ver detalles y eliminar clientes.</p>
+                <a asp-controller="Customers" asp-action="Index" class="btn btn-go mt-3 px-4">Ir a Customers</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card card-module p-4 text-center">
+            <div class="card-body">
+                <h2 class="card-title">📦 Products</h2>
+                <p class="card-text">Gestiona los productos del sistema. Puedes crear, editar, ver detalles y eliminar productos.</p>
+                <a asp-controller="Products" asp-action="Index" class="btn btn-go mt-3 px-4">Ir a Products</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card card-module p-4 text-center">
+            <div class="card-body">
+                <h2 class="card-title">🧾 Invoices</h2>
+                <p class="card-text">Gestiona las facturas del sistema. Puedes crear, editar, ver detalles y eliminar facturas.</p>
+                <a asp-controller="Invoices" asp-action="Index" class="btn btn-go mt-3 px-4">Ir a Invoices</a>
+            </div>
+        </div>
+    </div>
+</div>

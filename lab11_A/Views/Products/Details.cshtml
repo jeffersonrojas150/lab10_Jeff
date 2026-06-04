@@ -1,0 +1,79 @@
+﻿@model lab11_A.Models.Product
+@{
+    ViewData["Title"] = "Product Details";
+}
+
+<style>
+    .page-title {
+        color: #00e676;
+        font-weight: bold;
+    }
+
+    .card-detail {
+        background-color: #0f3460;
+        border: 1px solid #00e676;
+        border-radius: 12px;
+        padding: 30px;
+    }
+
+    .label-field {
+        color: #00e676;
+        font-weight: bold;
+    }
+
+    .value-field {
+        color: #e0e0e0;
+    }
+
+    .divider {
+        border-color: #00e676;
+        opacity: 0.3;
+    }
+
+    .btn-edit {
+        background-color: #0288d1;
+        color: white;
+        border: none;
+    }
+
+        .btn-edit:hover {
+            background-color: #0277bd;
+            color: white;
+        }
+
+    .btn-back {
+        background-color: #0f3460;
+        color: #00e676;
+        border: 1px solid #00e676;
+    }
+
+        .btn-back:hover {
+            background-color: #1a1a4e;
+            color: #00e676;
+        }
+</style>
+
+<div class="my-4">
+    <h1 class="page-title">🔍 Product Details</h1>
+</div>
+
+<div class="row">
+    <div class="col-md-5">
+        <div class="card-detail">
+            <hr class="divider" />
+            <div class="row mb-3">
+                <div class="col-sm-4 label-field">Name</div>
+                <div class="col-sm-8 value-field">@Html.DisplayFor(model => model.Name)</div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-sm-4 label-field">Price</div>
+                <div class="col-sm-8 value-field">@Html.DisplayFor(model => model.Price)</div>
+            </div>
+            <hr class="divider" />
+            <div class="d-flex gap-2 mt-3">
+                <a asp-action="Edit" asp-route-id="@Model?.ProductId" class="btn btn-edit px-4">Edit</a>
+                <a asp-action="Index" class="btn btn-back px-4">Back</a>
+            </div>
+        </div>
+    </div>
+</div>

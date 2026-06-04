@@ -1,0 +1,94 @@
+﻿@model IEnumerable<lab11_A.Models.Product>
+@{
+    ViewData["Title"] = "Products";
+}
+
+<style>
+    .page-title {
+        color: #00e676;
+        font-weight: bold;
+    }
+
+    .btn-new {
+        background-color: #00e676;
+        color: #1a1a2e;
+        font-weight: bold;
+        border: none;
+    }
+
+        .btn-new:hover {
+            background-color: #00c853;
+            color: #1a1a2e;
+        }
+
+    .table-dark-custom {
+        background-color: #0f3460;
+        color: #e0e0e0;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+        .table-dark-custom thead {
+            background-color: #00e676;
+            color: #1a1a2e;
+        }
+
+        .table-dark-custom tbody tr:hover {
+            background-color: #1a1a4e;
+        }
+
+    .btn-action-edit {
+        background-color: #0288d1;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        padding: 3px 10px;
+    }
+
+    .btn-action-details {
+        background-color: #7b1fa2;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        padding: 3px 10px;
+    }
+
+    .btn-action-delete {
+        background-color: #c62828;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        padding: 3px 10px;
+    }
+</style>
+
+<div class="d-flex justify-content-between align-items-center my-4">
+    <h1 class="page-title">📦 Products</h1>
+    <a asp-action="Create" class="btn btn-new px-4">+ New Product</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-dark-custom">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Price</th>
+                <th class="text-center">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(model => item.Name)</td>
+                    <td>@Html.DisplayFor(model => item.Price)</td>
+                    <td class="text-center">
+                        <a asp-action="Edit" asp-route-id="@item.ProductId" class="btn-action-edit">Edit</a>
+                        <a asp-action="Details" asp-route-id="@item.ProductId" class="btn-action-details">Details</a>
+                        <a asp-action="Delete" asp-route-id="@item.ProductId" class="btn-action-delete">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
